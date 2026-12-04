@@ -1,0 +1,36 @@
+---
+import { asset, site } from '../content';
+import '../styles/base.css';
+import '../styles/landing.css';
+const title = `Monthly marketing graphic design from $399 | ${site.brand}`;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+---
+<!doctype html>
+<html lang="en" id="top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fcfcfc" />
+    <title>{title}</title>
+    <meta name="description" content={site.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={site.description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {canonical && <meta property="og:url" content={canonical} />}
+    {canonical && <meta property="og:image" content={new URL(asset('concepts/wellness-1280.webp'), canonical)} />}
+    <link rel="icon" type="image/svg+xml" href={asset('favicon.svg')} />
+    <link rel="preload" href={asset('fonts/switzer-variable.woff2')} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={`@font-face{font-family:Switzer;src:url("${asset('fonts/switzer-variable.woff2')}") format("woff2");font-weight:100 900;font-display:swap}`}></style>
+  </head>
+  <body>
+    <a class="skip_link" href="#main">Skip to content</a>
+    <slot />
+    <script>
+      import '../scripts/interactions';
+      if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        void import('../scripts/motion').then(({ initMotion }) => initMotion());
+      }
+    </script>
+  </body>
+</html>

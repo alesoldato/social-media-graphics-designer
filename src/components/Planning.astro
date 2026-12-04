@@ -1,0 +1,69 @@
+---
+import Button from './Button.astro';
+import Heading from './Heading.astro';
+import Checklist from './Checklist.astro';
+import Icon from './Icon.astro';
+import { money, packages, planningIncludes } from '../content';
+const first = packages[0];
+const ideas = ['Meet the founder', 'How it’s made', 'A client question', 'Behind the scenes', 'Seasonal favorites', 'One useful tip'];
+const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+const calendar = new Map([[0, ideas[0]], [2, ideas[1]], [6, ideas[2]], [8, ideas[3]], [11, ideas[4]], [13, ideas[5]]]);
+---
+<section class="planning_wrap u-section" aria-labelledby="planning-heading" data-planning-section>
+  <div class="u-container">
+    <div class="planning_layout">
+      <div class="planning_content">
+        <Heading id="planning-heading" eyebrow="Optional content planning" title="Not sure what to post? I've got you." description="Stop wondering what to share. Get a clear monthly content plan tailored to your business, audience and goals." />
+        <p class="planning_from">From <strong>{money(first.planning)} extra</strong> per month.</p>
+        <Checklist items={planningIncludes} />
+      </div>
+      <figure class="calendar_wrap" data-reveal>
+        <div class="calendar_board" aria-hidden="true">
+          <div class="calendar_top"><strong>Content calendar</strong><Icon name="spark" /></div>
+          <div class="calendar_grid">
+            {weekdays.map((day) => <div class="calendar_day">{day}</div>)}
+            {Array.from({ length: 15 }, (_, index) => (
+              <div class="calendar_cell">
+                <span>{index + 1}</span>
+                {calendar.has(index) && <b>{calendar.get(index)}</b>}
+              </div>
+            ))}
+          </div>
+          <div class="calendar_idea"><span>Post idea</span><strong>“What I wish I knew before I started.”</strong></div>
+        </div>
+        <figcaption class="u-sr-only">Example content calendar with planned posts such as a founder introduction, a behind-the-scenes post and a seasonal favorites roundup.</figcaption>
+      </figure>
+    </div>
+    <div class="planning_selector u-theme-soft" data-reveal>
+      <div class="planning_selector-intro">
+        <h3>Want me to handle both?</h3>
+        <p>Know what to post. Have it professionally designed.</p>
+      </div>
+      <div class="planning_controls" data-planning-controls hidden>
+        <fieldset class="planning_choices">
+          <legend class="u-sr-only">Post quantity with content planning</legend>
+          {packages.map((option) => (
+            <label>
+              <input type="radio" name="planning-posts" value={option.posts} checked={option.posts === first.posts}
+                data-design={money(option.design)} data-plan={money(option.planning)} data-total={money(option.design + option.planning)} />
+              <span>{option.posts} posts</span>
+            </label>
+          ))}
+        </fieldset>
+        <dl class="planning_breakdown">
+          <div><dt>Design</dt><dd data-plan-design>{money(first.design)}</dd></div>
+          <div><dt>Planning</dt><dd data-plan-cost>{money(first.planning)}</dd></div>
+          <div><dt>Total/month</dt><dd><span data-plan-total role="status" aria-atomic="true">{money(first.design + first.planning)}</span></dd></div>
+        </dl>
+      </div>
+      <noscript>
+        <table class="planning_table">
+          <caption class="u-sr-only">Design and planning combined monthly pricing</caption>
+          <thead><tr><th scope="col">Posts</th><th scope="col">Design</th><th scope="col">Planning</th><th scope="col">Total/month</th></tr></thead>
+          <tbody>{packages.map((option) => <tr><th scope="row">{option.posts}</th><td>{money(option.design)}</td><td>{money(option.planning)}</td><td>{money(option.design + option.planning)}</td></tr>)}</tbody>
+        </table>
+      </noscript>
+      <Button label="Let's work together" href="#contact" packagePosts={first.posts} planning planningTrigger />
+    </div>
+  </div>
+</section>

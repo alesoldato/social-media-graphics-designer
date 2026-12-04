@@ -1,0 +1,32 @@
+{
+  "name": "social-media-graphics-designer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "playwright test",
+    "predev": "node scripts/prepare-font.mjs",
+    "prebuild": "node scripts/prepare-font.mjs"
+  },
+  "dependencies": {
+    "astro": "6.4.8",
+    "gsap": "3.15.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.0",
+    "@playwright/test": "1.64.1",
+    "@types/node": "^24.0.0",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "playwright-core": "1.64.1"
+  }
+}

@@ -1,0 +1,38 @@
+---
+import { CONTACT_FORM_ENDPOINT } from 'astro:env/server';
+import Button from './Button.astro';
+import { packages } from '../content';
+
+const configuredEndpoint = CONTACT_FORM_ENDPOINT?.trim();
+if (configuredEndpoint && new URL(configuredEndpoint).protocol !== 'https:') {
+  throw new Error('CONTACT_FORM_ENDPOINT must be an absolute HTTPS URL.');
+}
+---
+<section class="contact_wrap u-panel u-theme-forest u-gridlines" id="contact" aria-labelledby="contact-heading">
+  <div class="u-container">
+    <header class="contact_intro" data-reveal>
+      <p class="eyebrow">Contact me</p>
+      <h2 class="u-text-style-display" id="contact-heading">Get your time back.<br class="contact_break" /> Leave the design to me.</h2>
+      <p class="section_deck">Let's make your business look its best. Tell me a little about your business and what you need help with.</p>
+    </header>
+    <form class="contact_form" method="post" action={configuredEndpoint} data-contact-form data-preview={!configuredEndpoint ? '' : undefined}>
+      <div class="contact_pair">
+        <label><span>Your name</span><input name="name" autocomplete="name" required /></label>
+        <label><span>Email address</span><input name="email" type="email" autocomplete="email" required /></label>
+      </div>
+      <label><span>Business name / website <small>(optional)</small></span><input name="business" autocomplete="organization" /></label>
+      <label>
+        <span>Which package are you interested in?</span>
+        <select name="package" data-contact-package>
+          <option value="unsure">I'm unsure</option>
+          {packages.map((option) => <option value={option.posts}>{option.posts} posts</option>)}
+        </select>
+      </label>
+      <label class="contact_check"><input type="checkbox" name="planning" value="yes" data-contact-planning /> <span>Include optional content planning</span></label>
+      <label><span>Tell me a little about your business…</span><textarea name="message" rows="4" required></textarea></label>
+      {!configuredEndpoint && <p class="contact_preview" id="form-preview">Form submission is unavailable in this review version.</p>}
+      <Button label="Let's work together" variant="lime" disabled={!configuredEndpoint} />
+    </form>
+    <p class="contact_note">No pressure. No commitment. Just a conversation.</p>
+  </div>
+</section>

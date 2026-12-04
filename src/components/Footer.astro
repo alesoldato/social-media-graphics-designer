@@ -1,0 +1,31 @@
+---
+import Brand from './Brand.astro';
+import { site } from '../content';
+const { instagram, email, privacy, terms } = site.footerLinks;
+---
+<footer class="footer_wrap u-panel u-theme-forest u-gridlines">
+  <div class="u-container">
+    <div class="footer_layout">
+      <div>
+        <Brand />
+        <p>Good design. On repeat.<br />{site.tagline}</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        {site.sectionLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact me</a>
+        {instagram && <a href={instagram}>Instagram</a>}
+        {email && <a href={`mailto:${email}`}>Email</a>}
+      </nav>
+    </div>
+    <div class="footer_bottom">
+      <p>© {new Date().getUTCFullYear()} {site.brand}</p>
+      {(privacy || terms) && (
+        <nav aria-label="Legal">
+          {privacy && <a href={privacy}>Privacy</a>}
+          {terms && <a href={terms}>Terms</a>}
+        </nav>
+      )}
+    </div>
+  </div>
+</footer>

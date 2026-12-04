@@ -1,0 +1,27 @@
+---
+import Brand from './Brand.astro';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import { site } from '../content';
+
+const nav = [{ href: '#top', label: 'Home' }, ...site.sectionLinks];
+---
+<header class="header_wrap" data-header>
+  <div class="header_layout">
+    <Brand />
+    <nav class="header_desktop" aria-label="Main navigation">
+      {nav.map(({ href, label }) => <a href={href} class:list={['header_link', href === '#top' && 'header_link--home']}>{label}</a>)}
+    </nav>
+    <Button label="Contact me" href="#contact" compact />
+    <details class="header_mobile" data-mobile-menu>
+      <summary class="header_toggle" aria-label="Menu" aria-controls="mobile-nav">
+        <span class="header_open"><Icon name="menu" /></span>
+        <span class="header_close"><Icon name="plus" /></span>
+      </summary>
+      <nav class="header_mobile-links" id="mobile-nav" aria-label="Main navigation">
+        {nav.map(({ href, label }) => <a class="header_link" href={href}>{label}</a>)}
+        <a class="header_link" href="#contact">Contact me</a>
+      </nav>
+    </details>
+  </div>
+</header>

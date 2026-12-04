@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  label: string;
+  href?: string;
+  variant?: 'outline' | 'lime' | 'glow' | 'primary';
+  compact?: boolean;
+  packagePosts?: number;
+  planning?: boolean;
+  planningTrigger?: boolean;
+  disabled?: boolean;
+}
+const { label, href, variant = 'primary', compact, packagePosts, planning, planningTrigger, disabled } = Astro.props;
+const classes = ['button_wrap', `button_wrap--${variant}`, compact && 'button_wrap--compact'];
+---
+{href ? (
+  <a class:list={classes} href={href} data-package={packagePosts} data-planning={planning} data-plan-cta={planningTrigger ? '' : undefined}>
+    <span class="button_label"><span>{label}</span><span aria-hidden="true">{label}</span></span>
+    {variant !== 'outline' && <span class="button_icon"><Icon name="arrow" /></span>}
+  </a>
+) : (
+  <button class:list={classes} type="submit" disabled={disabled}>
+    <span class="button_label"><span>{label}</span><span aria-hidden="true">{label}</span></span>
+    <span class="button_icon"><Icon name="arrow" /></span>
+  </button>
+)}

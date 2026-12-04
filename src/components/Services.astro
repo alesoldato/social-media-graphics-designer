@@ -1,0 +1,35 @@
+---
+import Heading from './Heading.astro';
+import Poster from './Poster.astro';
+import { services } from '../content';
+---
+<section class="services_wrap" aria-labelledby="services-heading" data-services>
+  <div class="services_layout">
+    <div class="services_intro">
+      <Heading id="services-heading" eyebrow="What I create" title="Whatever you're posting, make it look good." description="Choose the formats your business needs. I'll take care of the design." />
+      <div class="services_tabs" role="tablist" aria-label="Graphic formats" aria-orientation="vertical" data-service-tabs hidden>
+        {services.map((service, index) => (
+          <button type="button" class="services_tab" role="tab" id={`service-tab-${index}`}
+            aria-controls={`service-panel-${index}`} aria-selected={index === 0} tabindex={index === 0 ? 0 : -1}>
+            <span class="services_index" aria-hidden="true">0{index + 1}</span>{service.name}
+          </button>
+        ))}
+      </div>
+    </div>
+    <div class="services_visuals" data-reveal>
+      {services.map((service, index) => (
+        <article class:list={['services_panel', `services_panel--${service.concept}`]} id={`service-panel-${index}`} data-service-panel>
+          <div class="services_art" aria-hidden="true">
+            <Poster id={service.concept} headline={service.headline} variant="type" class="services_back" />
+            <Poster id={service.concept} headline={service.headline} note={service.format} class="services_front" />
+          </div>
+          <div class="services_caption">
+            <h3 data-service-title>{service.name}</h3>
+            <p>{service.summary}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+  <p class="services_end">Different platforms. <span>One consistent brand.</span></p>
+</section>

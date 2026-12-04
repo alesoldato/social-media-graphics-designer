@@ -1,0 +1,33 @@
+---
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import Poster from './Poster.astro';
+import { money, packages } from '../content';
+---
+<section class="hero_wrap u-panel u-theme-soft u-gridlines" aria-labelledby="hero-heading">
+  <div class="hero_intro">
+    <p class="eyebrow" data-intro>Your everyday design partner</p>
+    <h1 class="hero_title u-text-style-display" id="hero-heading">
+      <span class="hero_line" data-hero-line>All your marketing <span class="hero_emblem" aria-hidden="true"><span class="hero_emblem-icon"><Icon name="spark" /></span><span class="hero_emblem-lines"><i></i><i></i><i></i></span></span> graphics.</span>
+      <span class="hero_line" data-hero-line>One monthly price.</span>
+    </h1>
+    <p class="hero_deck" data-intro><span class="hero_highlight hero_highlight--pink">Social media posts,</span> <span class="hero_highlight hero_highlight--white">carousels,</span> <span class="hero_highlight hero_highlight--black">ads</span> and more. Professionally designed for your business, every month.</p>
+    <p class="hero_price" data-intro>From <strong>{money(packages[0].design)}/month.</strong></p>
+    <div class="hero_actions" data-intro>
+      <Button label="Let's work together" href="#contact" variant="glow" />
+      <Button label="See selected work" href="#work" variant="outline" />
+    </div>
+    <p class="hero_note" data-intro>No hiring. No hourly rates. No long-term contracts.</p>
+  </div>
+  <div class="hero_art" role="img" aria-label="Conceptual design collage of athletic, skincare, interiors and business campaigns" data-hero-art>
+    <div class="hero_feature" aria-hidden="true">
+      <Poster id="wellness" note="A campaign in motion" eager sizes="(max-width: 64rem) 94vw, 60vw" />
+    </div>
+    <div class="hero_collage" aria-hidden="true">
+      <div class="hero_collage-label"><span>Selected graphics</span><Icon name="spark" /></div>
+      <Poster id="interiors" variant="split" class="hero_piece hero_piece--interiors" sizes="(max-width: 64rem) 42vw, 18vw" />
+      <Poster id="beauty" class="hero_piece hero_piece--beauty" sizes="(max-width: 64rem) 42vw, 18vw" />
+      <Poster id="business" variant="split" class="hero_piece hero_piece--business" sizes="(max-width: 64rem) 35vw, 14vw" />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,140 @@
+---
+import Page from '../layouts/Page.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Heading from '../components/Heading.astro';
+import Icon from '../components/Icon.astro';
+import Services from '../components/Services.astro';
+import Project from '../components/Project.astro';
+import Poster from '../components/Poster.astro';
+import ConceptImage from '../components/ConceptImage.astro';
+import Button from '../components/Button.astro';
+import Pricing from '../components/Pricing.astro';
+import Planning from '../components/Planning.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+import { benefits, concepts, faq, steps } from '../content';
+---
+<Page>
+  <Header />
+  <main id="main">
+    <Hero />
+
+    <div class="offer_wrap u-panel u-theme-dark u-gridlines">
+      <div class="u-container">
+        <section class="benefits_wrap" aria-labelledby="benefits-heading">
+          <header class="section_intro" data-reveal>
+            <p class="eyebrow">A better way to get design done</p>
+            <h2 class="u-text-style-h2" id="benefits-heading">Less Canva. <span>More business.</span></h2>
+            <p class="benefits_statement">Running a business is already a full-time job. Creating marketing graphics shouldn't be another one.</p>
+            <p class="section_deck">Leave the design to me and focus on what you do best.</p>
+          </header>
+          <div class="benefits_layout" data-reveal-group>
+            {benefits.map((benefit) => (
+              <article class="benefits_card"><span class="benefits_icon"><Icon name={benefit.icon} /></span><h3>{benefit.title}</h3><p>{benefit.description}</p></article>
+            ))}
+          </div>
+        </section>
+
+        <Services />
+      </div>
+    </div>
+
+    <section class="work_wrap u-section" id="work" aria-labelledby="work-heading">
+      <div class="u-container">
+        <div class="work_header">
+          <Heading id="work-heading" eyebrow="Selected work" title="Imagine your brand looking this good." description="Explore what a month of professional marketing graphics could look like for your business." />
+          <p class="work_note">Conceptual projects showcasing the monthly design service.</p>
+        </div>
+        <div class="work_projects">
+          {concepts.map((concept) => <Project concept={concept} />)}
+        </div>
+      </div>
+    </section>
+
+    <section class="process_wrap u-panel u-theme-soft" aria-labelledby="process-heading">
+      <div class="u-container">
+        <div class="process_layout">
+          <div>
+            <Heading id="process-heading" eyebrow="How it works" title="Good design. Without the hassle." description="No complicated briefs. No unnecessary meetings. Just good design." />
+            <div class="process_art" aria-hidden="true" data-reveal>
+              <Poster id="interiors" variant="split" />
+              <Poster id="wellness" variant="photo" headline="Ready to go." />
+            </div>
+          </div>
+          <ol class="process_steps" data-reveal-group>
+            {steps.map((step, index) => (
+              <li><span class="process_number" aria-hidden="true">0{index + 1}</span><div><h3>{step.title}</h3><p>{step.description}</p></div></li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="tools_wrap u-section" aria-labelledby="tools-heading">
+      <div class="u-container">
+        <div class="tools_layout">
+          <div class="tools_copy">
+            <Heading id="tools-heading" eyebrow="AI transparency" title="Human creativity. Smarter tools." />
+            <div class="tools_body" data-reveal>
+              <p><strong>Yes, I use AI.</strong> Where it makes sense, AI helps me work smarter, explore ideas and keep my service affordable.</p>
+              <p>But every graphic is personally directed, refined and reviewed by me. No generic, mass-produced content. Just thoughtful design that feels like your brand.</p>
+              <p class="tools_note">Human-led design. AI-assisted efficiency.</p>
+            </div>
+          </div>
+          <figure class="tools_art u-theme-forest" data-reveal>
+            <div class="tools_art-top" aria-hidden="true"><span>Color study → Final layout</span><Icon name="spark" /></div>
+            <div class="tools_artboard" aria-hidden="true">
+              <div class="tools_swatches"><i></i><i></i><i></i><i></i><i></i></div>
+              <Poster id="beauty" class="tools_poster" note="Dew Theory · Concept" />
+              <div class="tools_selection"></div>
+            </div>
+            <figcaption class="u-sr-only">Creative process example with a palette study and a finished skincare graphic.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <Pricing />
+    <Planning />
+
+    <section class="about_wrap u-panel u-theme-dark u-gridlines" id="about" aria-labelledby="about-heading">
+      <div class="u-container">
+        <div class="about_layout">
+          <figure class="about_portrait" data-reveal>
+            <ConceptImage id="portrait" sizes="(max-width: 48rem) 86vw, 37vw" />
+            <figcaption>Illustrative portrait</figcaption>
+          </figure>
+          <div class="about_copy">
+            <Heading eyebrow="About me" id="about-heading" title="A real designer. Not a faceless agency." />
+            <div class="about_body" data-reveal>
+              <p><strong>Hi, I'm Alex, an independent graphic and web designer.</strong></p>
+              <p>I help small businesses look professional without the expense of hiring an in-house designer.</p>
+              <p>You'll work directly with me. No middlemen, unnecessary meetings or endless back-and-forth. Just good design and someone who cares about your brand.</p>
+              <Button href="#contact" label="Let's get to know each other" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq_wrap u-section" id="faq" aria-labelledby="faq-heading">
+      <div class="u-container">
+        <div class="faq_layout">
+          <Heading eyebrow="FAQ" id="faq-heading" title="A few things you might be wondering." />
+          <div class="faq_list" data-reveal>
+            {faq.map(([question, answer]) => (
+              <details class="faq_item" name="questions">
+                <summary>{question}<span><Icon name="plus" /></span></summary>
+                <p>{answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <Contact />
+  </main>
+  <Footer />
+</Page>

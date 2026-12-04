@@ -1,0 +1,25 @@
+---
+import { asset, concepts } from '../content';
+interface Props {
+  id: typeof concepts[number]['id'] | 'portrait';
+  class?: string;
+  alt?: string;
+  sizes?: string;
+  eager?: boolean;
+}
+const { id, class: className, alt, sizes = '(max-width: 48rem) 85vw, 45vw', eager = false } = Astro.props;
+const description = concepts.find((concept) => concept.id === id)?.alt || 'Illustrative studio portrait placeholder';
+const widths = id === 'wellness' ? [480, 960, 1280] : [480, 960];
+---
+<img
+  class={className}
+  src={asset(`concepts/${id}-960.webp`)}
+  srcset={widths.map((width) => `${asset(`concepts/${id}-${width}.webp`)} ${width}w`).join(', ')}
+  sizes={sizes}
+  alt={alt ?? description}
+  width="960"
+  height="640"
+  loading={eager ? 'eager' : 'lazy'}
+  decoding={eager ? 'auto' : 'async'}
+  fetchpriority={eager ? 'high' : undefined}
+/>

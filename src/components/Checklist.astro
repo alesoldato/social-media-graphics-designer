@@ -1,0 +1,8 @@
+---
+import Icon from './Icon.astro';
+interface Props { items: readonly string[]; class?: string; }
+const { items, class: className } = Astro.props;
+---
+<ul class:list={['checklist_wrap', className]} role="list">
+  {items.map((item) => <li><span><Icon name="check" /></span>{item}</li>)}
+</ul>

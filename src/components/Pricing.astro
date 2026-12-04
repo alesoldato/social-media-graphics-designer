@@ -1,0 +1,29 @@
+---
+import Button from './Button.astro';
+import Heading from './Heading.astro';
+import Checklist from './Checklist.astro';
+import { included, money, packages } from '../content';
+---
+<section class="pricing_wrap u-panel u-theme-soft" id="pricing" aria-labelledby="pricing-heading">
+  <div class="u-container">
+    <Heading id="pricing-heading" eyebrow="Simple pricing" title="Good design. On repeat." description="Choose how many posts you need. I'll take care of the rest." centered />
+    <div class="pricing_grid" data-reveal-group>
+      {packages.map((option, index) => (
+        <article class:list={['pricing_card', index === 1 && 'u-theme-forest']}>
+          <h3 class="pricing_quantity">{option.posts} posts</h3>
+          <p class="pricing_price"><strong>{money(option.design)}</strong><span>/month</span></p>
+          <p class="pricing_description">{option.summary}</p>
+          <Button href="#contact" packagePosts={option.posts} label="Contact me" variant={index === 1 ? 'lime' : 'primary'} />
+        </article>
+      ))}
+    </div>
+    <div class="pricing_features" data-reveal>
+      <h3>Every package includes</h3>
+      <Checklist items={included} />
+    </div>
+    <div class="pricing_notes">
+      <p>Simple monthly invoicing. No automatic charges. No long-term contracts.</p>
+      <p>Each carousel counts as one post, with up to 5 slides. Monthly carousel limits are {packages.map((item) => item.carousels).slice(0, -1).join(', ')} or {packages.at(-1)?.carousels}, depending on your package.</p>
+    </div>
+  </div>
+</section>

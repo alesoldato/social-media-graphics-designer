@@ -1,0 +1,23 @@
+---
+import ConceptImage from './ConceptImage.astro';
+import { concepts } from '../content';
+interface Props {
+  id: typeof concepts[number]['id'];
+  headline?: string;
+  note?: string;
+  variant?: 'photo' | 'type' | 'split';
+  class?: string;
+  eager?: boolean;
+  sizes?: string;
+}
+const { id, headline, note, variant = 'photo', class: className, eager = false, sizes } = Astro.props;
+const concept = concepts.find((item) => item.id === id)!;
+---
+<div class:list={['poster_wrap', `poster_wrap--${id}`, `poster_wrap--${variant}`, className]}>
+  {variant !== 'type' && <ConceptImage id={id} alt="" class="poster_image" eager={eager} sizes={sizes} />}
+  <div class="poster_content">
+    <span class="poster_brand">{concept.brand}</span>
+    <span class="poster_title">{headline || concept.headline}</span>
+    {note && <span class="poster_note">{note}</span>}
+  </div>
+</div>

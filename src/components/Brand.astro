@@ -1,0 +1,11 @@
+---
+import { site } from '../content';
+---
+<a class="brand_wrap" href="#top" aria-label={`${site.brand} home`}>
+  <svg aria-hidden="true" viewBox="0 0 32 32" width="32" height="32" fill="none">
+    <circle cx="16" cy="16" r="15" fill="currentColor" />
+    <path d="M16 6.5v19M6.5 16h19m-16.2-6.7 13.4 13.4m0-13.4L9.3 22.7" stroke="var(--brand-mark-cutout)" stroke-width="2.1" stroke-linecap="round" />
+    <circle cx="16" cy="16" r="3" fill="var(--brand-mark-center)" />
+  </svg>
+  <span>{site.brand}</span>
+</a>

@@ -1,0 +1,33 @@
+---
+import ConceptImage from './ConceptImage.astro';
+import Poster from './Poster.astro';
+import Icon from './Icon.astro';
+import { concepts } from '../content';
+interface Props { concept: typeof concepts[number]; }
+const { concept } = Astro.props;
+---
+<article class="project_wrap" data-reveal>
+  <div class="project_layout">
+    <figure class="project_visual">
+      <ConceptImage id={concept.id} sizes="(max-width: 48rem) 90vw, 65vw" class="project_image" />
+      <div class="project_visual-type" aria-hidden="true">{concept.brand}</div>
+    </figure>
+    <div class="project_content u-theme-dark">
+      <div class="project_tags">{concept.formats.map((format) => <span>{format}</span>)}</div>
+      <h3>{concept.name}</h3>
+      <p>{concept.description}</p>
+      <details class="project_details" name="project-previews">
+        <summary class="button_wrap project_summary">
+          <span class="project_show">Explore project <span class="u-sr-only">{concept.name}</span></span>
+          <span class="project_hide">Close preview <span class="u-sr-only">{concept.name}</span></span>
+          <span class="button_icon"><Icon name="arrow" /></span>
+        </summary>
+        <div class="project_gallery" role="group" aria-label={`${concept.brand} conceptual campaign graphics`}>
+          <Poster id={concept.id} note={concept.formats[0]} />
+          <Poster id={concept.id} variant="type" headline={concept.headline} note={concept.formats[1]} />
+          <Poster id={concept.id} variant="split" headline={concept.brand} note="Campaign variation" />
+        </div>
+      </details>
+    </div>
+  </div>
+</article>
